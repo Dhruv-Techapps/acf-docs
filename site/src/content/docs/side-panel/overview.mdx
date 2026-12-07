@@ -1,7 +1,7 @@
 ---
 title: Side Panel
-description: Open the extension side panel to run automations from the Automation tab or capture new steps from the Recording tab.
-tags: [side-panel, automation, recording, extension, ui]
+description: Open the Side Panel from the toolbar icon or right-click menu to record steps, run and continue automations, and ask questions.
+tags: [side-panel, automation, recording, continue-recording, toolbar, context-menu, extension, ui]
 toc: true
 aliases:
   - '/docs/4.x/extension/side-panel/'
@@ -15,10 +15,15 @@ The Side Panel is the quickest way to run automations and record new steps witho
 
 ## How To Open
 
-Use any of the following methods:
+<AddedIn version="5.9.0" />
 
-1. Right-click on a page and choose <kbd>▤ Side Panel / ☉ Recording</kbd>.
-2. Open the extension action menu and launch the Side Panel.
+- **Toolbar icon**: click the extension's icon in the Chrome toolbar. The Side Panel opens on the `Recording` tab, or on the `Automations` tab on pages that can't be recorded (Chrome's own `chrome://` pages, the Chrome Web Store, and pages that don't start with `http://` or `https://`).
+- **Right-click menu**: right-click a page and choose one of:
+  - <kbd>☉ Recording</kbd>: opens the `Recording` tab, the same way as the toolbar icon.
+  - <kbd>▤ Automations</kbd>: opens the `Automations` tab.
+  - <kbd>✨ Ask AI</kbd>: opens the `Ask` tab.
+
+The same right-click menu has <kbd>↗ Open Configuration Page</kbd>, which opens the Configuration page in a new tab instead of the Side Panel.
 
 Once opened, the panel stays attached to the browser side and updates as you navigate.
 
@@ -37,13 +42,15 @@ The Side Panel has three tabs:
 - **Other** group: all other saved automations.
 - Click any automation row in the list to run it on the active tab.
 - Click **Edit Automation** at the end of a row to open that automation in the Configuration page for editing.
+- Click **Continue Recording** (the record icon) at the end of a row to add more steps to that automation. This works on disabled automations too.
 
 ### Recording Tab
 
-- Use `Start Recording` to begin capture.
-- Continue using the page normally (click, type, select, etc.).
-- Steps are saved immediately as they are performed.
+- Use `Start Recording` to begin capture. It always creates a new automation; to add steps to an existing one, use **Continue Recording** in the `Automations` tab.
+- Continue using the page normally (click, type, select, etc.). Steps inside embedded frames (iframes) are recorded into the same automation.
+- Steps are saved immediately as they are performed. Click **Remove step** (the trash icon) to delete a step you didn't mean to record.
 - Use `Stop Recording` to end capture.
+- On a page that can't be recorded, `Start Recording` shows `Recording isn't available on this page.` Tabs opened before the extension was installed or updated need a reload first.
 
 For detailed recording behavior, see [Recording]([[docsref:/side-panel/recording]]).
 
