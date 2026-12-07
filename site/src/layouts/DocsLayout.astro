@@ -162,9 +162,8 @@ if (frontmatter.toc) {
           )
         }
 
-        {id !== 'getting-started/introduction' && <Ads />}
+        <Ads />
         <slot />
-        {id === 'getting-started/introduction' && <Ads />}
       </div>
     </main>
   </div>
