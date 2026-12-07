@@ -1,7 +1,7 @@
 ---
 title: Record and replay browser actions
-description: Start recording from the Side Panel and capture steps live while you interact with the page.
-tags: [recording, automation, side-panel]
+description: Record clicks and form input from the Side Panel into a new automation, or continue recording into one you already have.
+tags: [recording, record, automation, side-panel, continue-recording, iframe]
 toc: true
 added:
   version: '3.4.3'
@@ -14,20 +14,70 @@ aliases:
 
 <Video name="recording.mp4" />
 
-Record clicks, inputs, and interactions from the Side Panel recording tab and build your automation live.
+Record clicks, inputs, and selections on a page and save them as automation steps, live, from the Side Panel's **Recording** tab.
 
-## Steps
+## Open the Recording tab
 
-1. Open the extension Side Panel and go to `Recording`.
-2. Click `Start Recording` in the `Recording` tab.
-3. Continue interacting with the page as usual (click, fill, select, etc.).
-4. Each recorded step is saved immediately as it is performed. You do not need to wait for `Stop Recording` to persist steps.
-5. Click `Stop Recording` when you are done to end the recording session.
+<AddedIn version="5.9.0" />
 
-<Callout type="info">Recording runs through the Side Panel workflow. Stopping recording ends capture, but step persistence happens continuously during recording.</Callout>
+- Click the extension's toolbar icon. On a page that can be recorded, the Side Panel opens on the **Recording** tab.
+- Or right-click the page and choose <kbd>☉ Recording</kbd>. It behaves the same way.
+
+On a page that can't be recorded, both open the **Automations** tab instead. See [Pages that can't be recorded](#pages-that-cant-be-recorded).
+
+## Record a new automation
+
+1. Open the **Recording** tab and click **Start Recording**.
+2. Use the page as usual: click, type, select.
+3. Each step appears in the list as you perform it and is saved straight away. You don't need to wait for **Stop Recording** to keep your steps.
+4. Click **Stop Recording** when you are done.
+
+**Start Recording** always creates a new automation, even if you already have one for the same page. To add steps to an existing automation, use [Continue Recording](#continue-recording-an-existing-automation) instead.
+
+<Callout type="info">
+  The automation is saved as soon as recording starts. If you click **Stop Recording** before recording any steps, an empty automation stays in your list. You can delete it from the [Configuration
+  page]([[docsref:/automations/overview]]).
+</Callout>
+
+## Continue recording an existing automation
+
+<AddedIn version="5.9.0" />
+
+1. Open the **Automations** tab in the Side Panel.
+2. Find the automation and click **Continue Recording** (the record icon) at the end of its row. The Side Panel switches to the **Recording** tab and shows the automation's name.
+3. Click **Continue Recording**. New steps are added after the automation's existing steps.
+4. Click **Stop Recording** when you are done.
+
+**Continue Recording** works on disabled automations too, so you can add steps to an automation you have switched off.
+
+If you leave the **Recording** tab without starting, the choice is cleared. The next time you open the tab, **Start Recording** creates a new automation again.
+
+## Remove a step while recording
+
+<AddedIn version="5.9.0" />
+
+Each recorded step has a **Remove step** button (the trash icon). Click it to delete that step from the automation straight away, without stopping the recording, for example after a click you didn't mean to record.
+
+## Pages with embedded frames
+
+<AddedIn version="5.9.0" />
+
+Steps you perform inside an embedded frame (an iframe), such as a payment or login form embedded in the page, are recorded into the same automation as the rest of the page.
+
+## Pages that can't be recorded
+
+Recording isn't possible on:
+
+- Chrome's own pages, such as `chrome://extensions` and the new tab page.
+- The Chrome Web Store (`chrome.google.com` and `chromewebstore.google.com`).
+- Pages that don't start with `http://` or `https://`, such as local files and other extensions' pages.
+
+On these pages, the toolbar icon and <kbd>☉ Recording</kbd> open the **Automations** tab, and clicking **Start Recording** shows `Recording isn't available on this page.`
+
+<Callout type="warning">Tabs that were already open before you installed or updated the extension show the same message. Reload the tab, then click **Start Recording** again.</Callout>
 
 ## Replay your recording
 
 Return to the page you recorded on. Open **Automations** in the Side Panel and select the saved automation to run it. For an example with a visible result, follow the [Getting started walkthrough]([[docsref:/getting-started/introduction/]]).
 
-See [Side Panel]([[docsref:/side-panel/overview]]) for opening methods, automation run behavior, and footer links.
+See [Side Panel]([[docsref:/side-panel/overview]]) for the other ways to open the panel, the Automations tab, and footer links.
