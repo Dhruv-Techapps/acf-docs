@@ -1,0 +1,45 @@
+---
+title: File
+description: 'Upload a file into a file input or drag-and-drop box using File:: with a link to the file.'
+tags: [step, value, file, upload, attachment, image, photo, drag and drop, step-value]
+toc: true
+---
+
+Use `File::` to fill an upload field automatically: a "Choose file" input, or a "Browse / drop your photo here" box. Put a link to the file in the step's value and point the step at the upload field. The extension downloads the file and attaches it as if you had picked it in the file dialog.
+
+```text
+Element Finder: //input[@type="file"]
+Value:          File::https://example.com/photo.png
+```
+
+<BsTable>
+
+| **File::**                                                               | **Description**                                                                                        |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `File::https://example.com/photo.png`                                    | Download one file and attach it.                                                                       |
+| `File::["https://example.com/front.png","https://example.com/back.png"]` | Attach several files. Only for fields that accept more than one file; other fields get the first file. |
+
+</BsTable>
+
+## What to point the step at
+
+- **A file input** (`<input type="file">`): the file is attached and the page is told the selection changed, so previews and validation run as usual.
+- **A drag-and-drop box**: if the box contains a file input (most do, often hidden), that input is filled. If it doesn't, the file is dropped onto the box.
+
+Finding a hidden file input is often easiest with an XPath such as `//input[@type="file"]`, or `//div[@id="upload-box"]//input[@type="file"]` when the page has more than one.
+
+## Where the file can come from
+
+The link must download the file directly when opened. That works with:
+
+- your own website or server
+- an image host
+- a cloud-storage link shared publicly and set to direct download
+
+The file is downloaded by the extension, so the site with the upload field doesn't need to allow it. Links that need you to be signed in won't work, because the download is made without your cookies. The file can be up to 25 MB.
+
+<Callout type="info">Browsers don't let extensions read a file straight from your computer by its path (like `C:\Users\me\photo.png`), so a link is how you supply the file.</Callout>
+
+## When something goes wrong
+
+If the link is broken or the file can't be downloaded, the step fails with the reason, for example `404 Not Found while downloading https://example.com/photo.png`. Open the link in a new tab to check that it downloads the file and doesn't show a web page instead.
