@@ -41,6 +41,10 @@ For example, to fill a form, submit it, wait for a success message and do that *
 3. **Last step, wait for success.** Set its Element Finder to the success message, for example `//*[contains(text(),'Thank you')]`, and raise its [Retry Attempts]([[docsref:/settings/retry-attempts]]) so the form has time to respond. Keep the not-found option on **Stop Automation**.
 4. **Loop:** turn on **Refresh**.
 
+<ExampleAutomation file="refresh-limit" plus testUrl="https://the-internet.herokuapp.com/dynamic_controls">
+  Ticks the checkbox, clicks Remove, waits for "It's gone!", reloads, and stops after 10 page loads.
+</ExampleAutomation>
+
 Each successful run reloads the page. On the 11th load `<sessionCount>` is 11, the guard no longer matches, and the automation stops. The status bar shows that stop as an error (the guard condition was not met), which is expected here.
 
 <Callout type="info">

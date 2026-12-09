@@ -1,0 +1,48 @@
+{
+  "id": "5b0e4a3c-8f6d-4f2a-9c1e-458a1e2b3c4d",
+  "name": "Refresh limit example",
+  "url": "https://the-internet.herokuapp.com/dynamic_controls",
+  "enable": true,
+  "startType": "auto",
+  "loadType": "window",
+  "batch": {
+    "refresh": true
+  },
+  "actions": [
+    {
+      "type": "action",
+      "id": "0c7f9d1e-2a3b-4c5d-8e6f-1a2b3c4d5e01",
+      "name": "Fill the form (stops after 10 page loads)",
+      "elementFinder": "//input[@type=\"checkbox\"]",
+      "value": "",
+      "initWait": 0.8,
+      "addon": {
+        "elementFinder": "Func::10",
+        "condition": "GreaterThanEquals",
+        "value": "<sessionCount>",
+        "recheckOption": "stop"
+      }
+    },
+    {
+      "type": "action",
+      "id": "0c7f9d1e-2a3b-4c5d-8e6f-1a2b3c4d5e02",
+      "name": "Click Submit",
+      "elementFinder": "//form[@id=\"checkbox-example\"]/button",
+      "value": "",
+      "initWait": 0.8
+    },
+    {
+      "type": "action",
+      "id": "0c7f9d1e-2a3b-4c5d-8e6f-1a2b3c4d5e03",
+      "name": "Wait for the success message",
+      "elementFinder": "//p[@id=\"message\"][contains(., \"It's gone!\")]",
+      "value": "",
+      "initWait": 0,
+      "settings": {
+        "retry": 10,
+        "retryInterval": 1,
+        "retryOption": "stop"
+      }
+    }
+  ]
+}
