@@ -24,6 +24,36 @@ Refresh the page after all steps in the automation complete successfully.
 
 - Enable this when you want to reload the page between runs instead of looping through steps again.
 - Refresh and Repeat cannot be used together. Use one or the other.
+- On its own, Refresh keeps reloading and running until you stop it. To stop after a set number of runs, see [Refresh a fixed number of times](#refresh-a-fixed-number-of-times).
+
+### Refresh a fixed number of times
+
+The Repeat count does not carry over a page reload, so with Refresh you need another way to stop. Use [`<sessionCount>`]([[docsref:/step-value/session]]), which goes up by one every time the page loads in a tab, together with a [Page Guard]([[docsref:/step/page-guard]]) on the first step.
+
+For example, to fill a form, submit it, wait for a success message and do that **10 times** with a reload in between:
+
+1. **Step 1, fill the form.** Open its Page Guard and set:
+   - Find Item on Page: `Func::10` (the number of runs you want)
+   - Compare: `Greater Than Or Equal`
+   - Compare With: `<sessionCount>`
+   - What happens if the condition is never met: **Stop Automation**
+2. **Next steps:** fill the remaining fields and click **Submit**.
+3. **Last step, wait for success.** Set its Element Finder to the success message, for example `//*[contains(text(),'Thank you')]`, and raise its [Retry Attempts]([[docsref:/settings/retry-attempts]]) so the form has time to respond. Keep the not-found option on **Stop Automation**.
+4. **Loop:** turn on **Refresh**.
+
+<ExampleAutomation file="refresh-limit" plus testUrl="https://the-internet.herokuapp.com/dynamic_controls">
+  Ticks the checkbox, clicks Remove, waits for "It's gone!", reloads, and stops after 10 page loads.
+</ExampleAutomation>
+
+Each successful run reloads the page. On the 11th load `<sessionCount>` is 11, the guard no longer matches, and the automation stops. The status bar shows that stop as an error (the guard condition was not met), which is expected here.
+
+<Callout type="info">
+
+- `<sessionCount>` is counted per tab, so start each batch in a **new tab** to begin at 1. Don't add `?clear-acf-session=true` to the URL for this: the reload keeps it, so the count resets on every load and the loop never stops.
+- If submitting the form opens a different thank-you page, Refresh would reload that page instead of the form. Turn Refresh off and add a second automation for the thank-you URL that checks the message and then returns with `LocationCommand::href::<form URL>`. Each return loads the form again, so the count and the Page Guard keep working.
+- To hear about failures, turn on **On Error** in [Show Notification]([[docsref:/settings/show-notification]]). It fires when the success message never appears. Don't use **Refresh & Retry** on the success step: a missing element then counts as waiting and sends no error notification.
+
+</Callout>
 
 ## Repeat
 
