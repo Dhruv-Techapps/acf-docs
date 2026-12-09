@@ -172,6 +172,10 @@ Lower Wait Between Retries in Global Settings and set each step’s Delay to 0 i
 
 Yes. Use [Loop]([[docsref:/automation/loop#repeat]]) for the full automation or a step’s own Repeat field for one row. Use the unlimited control if you want repeat to run forever.
 
+#### Q: Can I reload the page between runs but stop after N runs?
+
+Yes. Repeat and Refresh can't be combined, so turn on Refresh and cap the runs with a Page Guard that compares `<sessionCount>`. Step-by-step: [Refresh a fixed number of times]([[docsref:/automation/loop#refresh-a-fixed-number-of-times]])
+
 #### Q: How do I add a short delay between steps?
 
 Add a tiny wait step (Target `//html`) or set a small Delay on the next step.
