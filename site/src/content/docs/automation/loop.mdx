@@ -49,8 +49,8 @@ Each successful run reloads the page. On the 11th load `<sessionCount>` is 11, t
 
 <Callout type="info">
 
-- `<sessionCount>` is counted per tab. Start in a new tab, or add `?clear-acf-session=true` to the URL, so the count starts at 1.
-- If submitting the form opens a different page, add the success check to a separate automation for that page's URL.
+- `<sessionCount>` is counted per tab, so start each batch in a **new tab** to begin at 1. Don't add `?clear-acf-session=true` to the URL for this: the reload keeps it, so the count resets on every load and the loop never stops.
+- If submitting the form opens a different thank-you page, Refresh would reload that page instead of the form. Turn Refresh off and add a second automation for the thank-you URL that checks the message and then returns with `LocationCommand::href::<form URL>`. Each return loads the form again, so the count and the Page Guard keep working.
 - To hear about failures, turn on **On Error** in [Show Notification]([[docsref:/settings/show-notification]]). It fires when the success message never appears. Don't use **Refresh & Retry** on the success step: a missing element then counts as waiting and sends no error notification.
 
 </Callout>
