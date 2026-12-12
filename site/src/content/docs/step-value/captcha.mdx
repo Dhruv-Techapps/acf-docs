@@ -1,6 +1,6 @@
 ---
 title: Captcha
-description: Resolve image captcha using AI
+description: Read the text in an image with AI and type it into a field (image to text).
 tags: [action, value, captcha, action-value]
 subscription: PRO
 toc: true
@@ -9,6 +9,8 @@ aliases:
 ---
 
 import { getDocsRelativePath } from '@libs/path';
+
+The `Image::` value works like an image-to-text (OCR) service. It reads the text shown in an image on the page and types it into the step's field. It doesn't bypass bot checks such as reCAPTCHA or hCaptcha.
 
 ### Captcha Problem
 
