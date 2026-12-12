@@ -21,7 +21,9 @@ The video uses the upload page of the-internet practice site and a test image fr
 ## Steps
 
 1. Open the page with the upload field. To follow the video, open https://the-internet.herokuapp.com/upload.
+
 2. Create an automation for the page: open the options page, go to [Automations]([[docsref:/automations/overview]]) and click `New`, then set its [URL]([[docsref:/automation/url]]) to the page's address.
+
 3. Add one step with these three fields:
    - **Delay:** `2`
    - **Target:** `//input[@id="file-upload"]`
@@ -30,6 +32,7 @@ The video uses the upload page of the-internet practice site and a test image fr
    The [Target]([[docsref:/step/element-finder]]) finds the upload field. The [Value]([[docsref:/step-value/file]]) tells the extension which file to attach. The [Delay]([[docsref:/step/overview#delay]]) gives the page two seconds to get ready.
 
 4. Save the automation and reload the page. The file name shows next to the upload field, and the status bar ends on Done.
+
 5. Press **Upload** yourself when you're ready. To have the extension press it too, add a second step whose Target is the Upload button and leave its Value blank, which clicks it.
 
 <ExampleAutomation file="file-upload" testUrl="https://the-internet.herokuapp.com/upload">It attaches the test image to the upload field and stops before Upload.</ExampleAutomation>
