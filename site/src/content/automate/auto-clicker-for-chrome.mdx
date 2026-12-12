@@ -1,0 +1,87 @@
+---
+title: Auto Clicker for Chrome
+h1: Auto Clicker for Chrome
+description: A free auto clicker for Chrome that clicks a button, link or spot on a web page as many times as you want, at the interval you set. No code.
+lead: Click the same button again and again, at the speed you choose, on any web page in Chrome. Free, with no account and no code.
+order: 1
+tags: [auto clicker, auto clicker for chrome, chrome auto clicker, click repeatedly, repeat click, click interval, double click]
+---
+
+## What an auto clicker for Chrome does
+
+Auto Clicker AutoFill is a Chrome extension that clicks for you. Pick the button, link or spot on the page, say how many times to click and how long to wait between clicks, and it does the rest.
+
+Repeated clicks are part of the Free plan, with unlimited automations and steps. You don't need an account. See [Plans and pricing]([[docsref:/about/upgrade-plan]]) for what Plus and Pro add.
+
+It clicks inside web pages open in desktop Chrome. It can't click in other programs on your computer.
+
+## Who it's for
+
+- **Anyone who presses the same button many times**, like "Load more", "Next page" or a counter.
+- **Testers** who need a button pressed a set number of times on every build.
+- **People who need a click at a set time**, using [Schedule]([[docsref:/automation/schedule]]) on the Plus plan.
+
+## Set up a repeating click
+
+<Video name="getting-started-recording.mp4" autoplay={false} aria-label="Record a click and a form fill on the practice page, then replay them" />
+
+1. Open the page with the button. To practise, open the [test page](https://test.getautoclicker.com/) and find the **CLICK ME** button under **Speed Test**.
+
+2. Right-click the button and choose <kbd>⊕ Configure for this Field</kbd> from the extension's menu. This fills in the page's address and the button as the step's [Target]([[docsref:/step/element-finder]]), so you don't have to write either.
+
+3. Leave the step's **Value** blank. A blank value clicks the target.
+
+4. Set **Repeat** to how many extra clicks you want, for example `99` for 100 clicks in all. Click the **∞** button to keep clicking until the automation stops.
+
+5. Set **Interval** to the seconds between clicks, for example `0.5`. Click the range button to pick a random wait between two values instead.
+
+6. Save the automation and reload the page. The clicks start, and the status bar ends on Done.
+
+See [Step]([[docsref:/step/overview]]) for every field on a step.
+
+## Start it with a hotkey
+
+By default an automation runs every time its page loads. To start clicking only when you're ready, set [Run Mode]([[docsref:/automation/settings#run-mode]]) to Manual and pick a [Hotkey]([[docsref:/automation/settings#hotkey]]), like `Ctrl + Shift + A`.
+
+## Click a spot instead of a button
+
+When the thing to click has no clear button, right-click the spot and choose <kbd>⌖ Configure by Position</kbd>, or set the Target to `Position::x,y`, for example `Position::395,452`. The extension clicks whatever is at that point of the page. Scrolling and zoom change what's there, so a button target is more reliable when the page has one. See [Find By Position]([[docsref:/step/element-finder#find-by-position]]).
+
+## Click in a loop or on a schedule (Plus)
+
+- [Loop]([[docsref:/automation/loop]]) repeats the whole automation, or reloads the page and runs it again.
+- [Schedule]([[docsref:/automation/schedule]]) starts the automation at a date and time you choose, and can repeat it every few minutes.
+
+## What works well, what's harder, and what not to try
+
+**Works well:** buttons and links, "Load more" and "Next" buttons, counters and test pages, and double clicks with `MouseEvents::dblclick` as the value. See [Mouse Events]([[docsref:/step-value/mouse-events]]).
+
+**Harder:** buttons inside embedded frames (see [Step Settings]([[docsref:/step/step-settings]])), buttons whose name or id changes on every visit, and pages that block automated input, like payment fields and security keypads.
+
+**Don't try:** sites whose terms ban bots or automation, clicking ads, inflating votes or entries, or gameplay. These are against those sites' rules, and the extension isn't meant for them.
+
+## FAQ
+
+### Is this auto clicker free?
+
+Yes. Repeated clicks, intervals and unlimited automations are on the Free plan. Plus adds loops, schedules and monitoring, and Pro adds Google Sheets, Discord notifications and AI steps.
+
+### How fast can it click?
+
+As fast as the Interval you set. It takes fractions of a second, like `0.1`. Leave it blank to start the next click straight away.
+
+### How do I stop it?
+
+Give **Repeat** a number and it stops after that many clicks. With unlimited repeats it keeps clicking until the automation is stopped, for example when you close the tab.
+
+### Can it click outside Chrome, or in other apps?
+
+No. It works only inside web pages open in Chrome.
+
+### Does it work in Edge or Brave?
+
+It's built and tested for desktop Chrome. Other Chromium browsers, such as Edge or Brave, may install it from the Chrome Web Store, but only Chrome is tested. It isn't available for Firefox, Safari or phones.
+
+### Can it fill in forms too?
+
+Yes. The same steps can type text, pick dropdown options and attach files. See [Auto fill forms in Chrome](/automate/auto-fill-forms/).

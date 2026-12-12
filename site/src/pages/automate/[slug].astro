@@ -1,0 +1,25 @@
+---
+import type { InferGetStaticPropsType } from 'astro'
+import { render } from 'astro:content'
+import LandingLayout from '@layouts/LandingLayout.astro'
+import { automatePages } from '@libs/content'
+import Code from '@shortcodes/Code.astro'
+
+export async function getStaticPaths() {
+  return automatePages.map((page) => {
+    return {
+      params: { slug: page.id },
+      props: page
+    }
+  })
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+
+const { id, data } = Astro.props
+const { Content } = await render(Astro.props)
+---
+
+<LandingLayout description={data.description} h1={data.h1} lead={data.lead} slug={id} tags={data.tags} title={data.title}>
+  <Content components={{ pre: Code }} />
+</LandingLayout>

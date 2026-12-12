@@ -50,7 +50,28 @@ const calloutsCollection = defineCollection({
   schema: calloutsSchema
 });
 
+// Marketing landing pages served at /automate/<slug>/, one per search phrase. They live outside the versioned docs
+// and link into them. See `src/pages/automate/`.
+const automateSchema = z.object({
+  description: z.string(),
+  // The visible page heading, usually the search phrase the page is written for.
+  h1: z.string(),
+  // One or two sentences under the heading.
+  lead: z.string(),
+  // Position in the /automate/ index and in the "More ways to use it" links.
+  order: z.number(),
+  tags: z.string().array().optional(),
+  // The browser tab and search result title.
+  title: z.string()
+});
+
+const automateCollection = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/automate' }),
+  schema: automateSchema
+});
+
 export const collections = {
   docs: docsCollection,
-  callouts: calloutsCollection
+  callouts: calloutsCollection,
+  automate: automateCollection
 };

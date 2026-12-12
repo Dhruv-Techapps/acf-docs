@@ -1,0 +1,69 @@
+---
+title: OP Auto Clicker Alternative for Chrome
+h1: An OP Auto Clicker alternative for Chrome
+description: Need more than clicks at a screen position inside Chrome? Auto Clicker AutoFill clicks the button itself, at the interval you set, and fills forms too. Free.
+lead: OP Auto Clicker clicks at your cursor or a fixed spot. Auto Clicker AutoFill clicks the button itself inside a web page, waits for pages to load and fills forms too. Here's how they differ, and when OP Auto Clicker is the better pick.
+order: 4
+tags: [op auto clicker alternative, op auto clicker chrome, auto clicker alternative, auto clicker for chrome, click repeatedly]
+---
+
+## How OP Auto Clicker works
+
+OP Auto Clicker is mainly a desktop app. Its [own site](https://www.opautoclicker.com) offers apps for Windows, macOS and Android, plus a Chrome extension, and suggests the desktop app because the extension only works on some web pages. The site says you can choose the mouse button, single, double or triple clicks, a number of clicks or unlimited, and whether to follow your cursor or click a fixed spot, with hotkeys that work in the background.
+
+Its [Chrome extension](https://chromewebstore.google.com/detail/op-auto-clicker/kpmbpdpbjjadabknommjfphilmecebab) clicks at your cursor or at a spot you set, up to a maximum number of clicks or without limit. Its Chrome Web Store listing shows it was last updated in April 2023.
+
+## When OP Auto Clicker is the better pick
+
+If you need clicks outside the browser, in a desktop app or anywhere else on your screen, use OP Auto Clicker's desktop app. Auto Clicker AutoFill works only inside web pages in Chrome.
+
+## What Auto Clicker AutoFill does differently in Chrome
+
+- **It clicks the button, not a spot on the screen.** A step finds the button on the page, so the click lands even when the page scrolls, resizes or moves the button. You can still click a fixed point with `Position::x,y`. See [Element Finder]([[docsref:/step/element-finder]]).
+- **It waits for the page.** A delay before each step and retries when the button isn't there yet. See [Step]([[docsref:/step/overview]]) and [Retry Attempts]([[docsref:/settings/retry-attempts]]).
+- **It sets the gap between clicks.** A fixed interval, like `0.5` seconds, or a random one between two values.
+- **It runs on its own page.** Each automation is tied to a page address, so it starts when that page opens, or when you press its hotkey.
+- **It fills forms too.** Text, dropdowns, checkboxes and file uploads, in the same automation as the clicks. See [Auto fill forms in Chrome](/automate/auto-fill-forms/).
+- **It's still updated.** New releases come out regularly; see the [release notes](https://blog.getautoclicker.com/).
+
+## Set up the same repeated click
+
+<Video name="getting-started-recording.mp4" autoplay={false} aria-label="Record a click and a form fill on the practice page, then replay them" />
+
+1. Open the page and right-click the button you want to click. Choose <kbd>⊕ Configure for this Field</kbd> from the extension's menu.
+
+2. Leave the step's **Value** blank, which clicks the button.
+
+3. Set **Repeat** to the number of extra clicks, or click **∞** for no limit.
+
+4. Set **Interval** to the seconds between clicks.
+
+5. Save, then reload the page, or set [Run Mode]([[docsref:/automation/settings#run-mode]]) to Manual and start it with a hotkey.
+
+The [Auto Clicker for Chrome](/automate/auto-clicker-for-chrome/) page goes through each of these in more detail.
+
+## What works well, what's harder, and what not to try
+
+**Works well:** buttons and links on web pages, "Load more" and "Next" buttons, test pages and forms.
+
+**Harder:** buttons inside embedded frames (see [Step Settings]([[docsref:/step/step-settings]])), and pages that block automated input, like payment fields and security keypads.
+
+**Don't try:** sites whose terms ban bots or automation, clicking ads, inflating votes or entries, or gameplay.
+
+## FAQ
+
+### Is it free?
+
+Yes. Repeated clicks, intervals and unlimited automations are on the Free plan. See [Plans and pricing]([[docsref:/about/upgrade-plan]]).
+
+### Can it click where my mouse is?
+
+No. It clicks a button it finds on the page, or a fixed point you give it with `Position::x,y`. It doesn't follow your cursor.
+
+### Can it click in games or other apps?
+
+No. It works only inside web pages in Chrome, and it isn't meant for gameplay.
+
+### Can it double-click?
+
+Yes. Set the step's value to `MouseEvents::dblclick`. See [Mouse Events]([[docsref:/step-value/mouse-events]]).
