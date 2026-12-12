@@ -7,6 +7,40 @@ aliases:
   - '/docs/4.x/faq/quick-qa/'
 ---
 
+## New here
+
+#### Q: Is Auto Clicker free? What do Plus and Pro add?
+
+Yes. The Free plan includes recording, replay, and unlimited automations and steps. Plus adds scheduling, loops, monitoring and step conditions. Pro adds Google Sheets, Discord notifications, AI steps and priority support. Each paid plan has a one-time 14-day free trial. Compare them on [Plans and pricing]([[docsref:/about/upgrade-plan]]).
+
+#### Q: Do I need an account?
+
+No. You only sign in to use Ask AI, cloud backup, Explore and Publish, or a Plus or Pro plan.
+
+#### Q: Which browsers does it work in?
+
+Desktop Chrome. It isn't available for Firefox or Safari, and phones don't run Chrome extensions. Other Chromium browsers, such as Edge or Brave, may install it from the Chrome Web Store, but we only test it in Chrome.
+
+#### Q: Why does it ask for access to all websites?
+
+So it can run your automations on whichever sites you choose. It runs automatically only on pages that match one of your automations' URLs. It also runs when you start an automation or a recording yourself. Every permission is explained on [Permissions]([[docsref:/about/permissions]]).
+
+#### Q: Is my data safe? What leaves my computer?
+
+Your automations are saved in your browser, on your device. Data goes to an outside service only when you use a feature that needs it: sign-in, cloud backup, Ask AI, publishing an automation, or an integration such as Google Sheets, Discord or AI steps. The extension also sends error and performance reports so we can find and fix crashes. Read the [privacy policy](https://getautoclicker.com/policy/) for details.
+
+#### Q: Will it work on my site?
+
+On most sites, yes. The quickest check is to record a few steps on that site, then reload the page and watch them run. You can practise first on the [test page](https://test.getautoclicker.com/). Payment fields, security keypads and sites whose terms ban automation are the usual exceptions; see [Special topics](#special-topics).
+
+#### Q: How do I share an automation, or use someone else's?
+
+[Export]([[docsref:/automations/export]]) it as a file, or [Publish]([[docsref:/automation/publish]]) it so others can find it in [Explore]([[docsref:/automations/explore]]). To use someone else's, [import]([[docsref:/automations/import]]) their file or add it from Explore.
+
+#### Q: Can I cancel my plan? What happens to my automations?
+
+Yes, you can cancel anytime from **Subscription** on the extension's Options page. Your automations stay saved in your browser. Steps that use Plus or Pro features need an active plan again to run.
+
 ## Getting started
 
 #### Q: How do I start the auto clicker?
@@ -327,7 +361,9 @@ Add a step with Finder: `//html` and set Init Wait (sec): `0.25`.
 
 #### Q: Can it solve CAPTCHAs, bypass protections, auto‑approve wallet transactions, or target gameplay?
 
-Sorry, I can't assist with that.
+No. Auto Clicker doesn't bypass anything: it won't get past bot checks such as reCAPTCHA or hCaptcha or a site's other protections, approve wallet transactions or automate games. Many sites ban these in their terms, and doing them can get your account blocked.
+
+What PRO offers is image to text. The [Captcha]([[docsref:/step-value/captcha]]) value reads the text shown in an image on the page and types it into a field, the same way any image-to-text (OCR) service works.
 
 #### Q: Will it work on payment screens or security keypads?
 
