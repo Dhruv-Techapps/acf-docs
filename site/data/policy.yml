@@ -1,4 +1,4 @@
-last_updated: 'August 27, 2024'
+last_updated: 'December 12, 2026'
 effective: 'November 11, 2019'
 content: |
   ### Overview
@@ -7,7 +7,18 @@ content: |
 
   ### Privacy & Security
 
-  The extension stores automation configurations in browser storage on your device for local use. When you use sign-in, cloud backups, Ask AI, automation publishing, or an integration, the data needed for that feature is sent to the corresponding service.
+  The extension stores automation configurations in browser storage on your device for local use. When you use sign-in, cloud backups, Ask AI, automation publishing, or an integration, the data needed for that feature is sent to the corresponding service. The AI and Captcha (image to text) step values send the prompt or the image they read to the AI service that processes it.
+
+  ### Error Reports and Usage Data
+
+  To find and fix problems, the extension sends error reports and usage events to our monitoring service (Grafana Cloud, through OpenTelemetry) and to Google Analytics. These include:
+
+  - the extension version, browser and operating system;
+  - a random ID for your installation and, if you are signed in, your account ID (not your email address);
+  - which parts of the extension you open, and when an automation runs, finishes or fails, with its URL and number of steps;
+  - error messages and technical details, such as stack traces.
+
+  Before these are sent, the extension masks secrets it recognizes in URLs and error messages, such as tokens, API keys, passwords and webhook links. We use this data only to find and fix problems and to improve the extension.
 
   ### Google Drive Cloud Backup
 
