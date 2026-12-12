@@ -1,0 +1,66 @@
+---
+title: How to upload a file automatically
+description: Fill a web form's file upload field automatically in Chrome with one step and File::, no file picker and no code.
+tags: [guide, file upload, upload, attach file, file, file input, drag and drop, step-value, demo]
+added:
+  version: '5.10.0'
+toc: true
+---
+
+Attach the same file to a web form again and again? One step can do it. Point the step at the upload field and set its value to `File::` and a link to your file. Auto Clicker AutoFill downloads the file and attaches it, as if you had picked it in the file dialog. You still decide when to press Upload.
+
+<YouTube id="PwxQFFHR9bc" title="Fill a file upload field automatically in Chrome, no code" />
+
+## What you need
+
+- Auto Clicker AutoFill 5.10.0 or later in desktop Chrome.
+- A link that downloads your file directly, without signing in. Files can be up to 25 MB.
+
+The video uses the upload page of the-internet practice site and a test image from test.getautoclicker.com, so you can follow along with nothing of your own. The practice site isn't affiliated with Auto Clicker AutoFill.
+
+## Steps
+
+1. Open the page with the upload field. To follow the video, open https://the-internet.herokuapp.com/upload.
+
+2. Create an automation for the page: open the options page, go to [Automations]([[docsref:/automations/overview]]) and click `New`, then set its [URL]([[docsref:/automation/url]]) to the page's address.
+
+3. Add one step with these three fields:
+   - **Delay:** `2`
+   - **Target:** `//input[@id="file-upload"]`
+   - **Value:** `File::https://test.getautoclicker.com/favicons/favicon512.png`
+
+   The [Target]([[docsref:/step/element-finder]]) finds the upload field. The [Value]([[docsref:/step-value/file]]) tells the extension which file to attach. The [Delay]([[docsref:/step/overview#delay]]) gives the page two seconds to get ready.
+
+4. Save the automation and reload the page. The file name shows next to the upload field, and the status bar ends on Done.
+
+5. Press **Upload** yourself when you're ready. To have the extension press it too, add a second step whose Target is the Upload button and leave its Value blank, which clicks it.
+
+<ExampleAutomation file="file-upload" testUrl="https://the-internet.herokuapp.com/upload">
+  It attaches the test image to the upload field and stops before Upload.
+</ExampleAutomation>
+
+## Use it on your own form
+
+- **Find the upload field.** Most upload fields are an `<input type="file">`, so an XPath such as `//input[@type="file"]` usually finds one, even when it's hidden inside a "Browse" or "Drop your file here" box. Add the box's id when the page has more than one, as in `//div[@id="upload-box"]//input[@type="file"]`.
+- **Use your own file.** Swap the test image link for a link to your file, for example on your own website or a cloud-storage link shared publicly and set to direct download.
+- **Attach several files.** For fields that accept more than one file, list the links: `File::["https://example.com/front.png","https://example.com/back.png"]`.
+
+See [File]([[docsref:/step-value/file]]) for everything `File::` can do.
+
+## FAQ
+
+### Can the extension pick a file from my computer?
+
+No. Browsers don't let extensions read a file from your computer by its path, like `C:\Users\me\photo.png`. Put the file somewhere it has a direct link, and use that link.
+
+### Does it work with drag-and-drop upload boxes?
+
+Yes. Point the step at the box. If the box holds a file input, that input is filled. If it doesn't, the file is dropped onto the box.
+
+### Why does the step fail with "404 Not Found"?
+
+The link didn't download the file. Open the link in a new tab and check that it downloads the file, not a web page or a sign-in screen. Links that need you to be signed in won't work, because the extension downloads the file without your cookies.
+
+### Does the site with the upload field need to allow the download?
+
+No. The extension downloads the file itself, then attaches it to the field.
