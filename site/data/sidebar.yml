@@ -8,6 +8,13 @@
     - title: Introduction
     - title: Download
 
+- title: Guides
+  icon: lightning-charge-fill
+  icon_color: yellow
+  pages:
+    - title: File Upload
+      slug: file-upload
+
 - title: Side Panel
   icon: record-circle
   icon_color: red

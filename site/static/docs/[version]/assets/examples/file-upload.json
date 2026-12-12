@@ -1,0 +1,17 @@
+{
+  "id": "7b0c4a52-6c0e-4f0b-9d5a-3f1e2a8c9d10",
+  "name": "File upload example",
+  "url": "https://the-internet.herokuapp.com/upload",
+  "enable": true,
+  "startType": "auto",
+  "loadType": "window",
+  "actions": [
+    {
+      "id": "c1d2e3f4-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+      "elementFinder": "//input[@id=\"file-upload\"]",
+      "name": "Attach the file",
+      "value": "File::https://test.getautoclicker.com/favicons/favicon512.png",
+      "initWait": 2
+    }
+  ]
+}

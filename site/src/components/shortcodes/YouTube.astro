@@ -1,0 +1,20 @@
+---
+interface Props {
+  /** YouTube video id, the part after youtu.be/ (e.g. "PwxQFFHR9bc"). */
+  id: string
+  /** Video title, used as the play button's label. */
+  title: string
+}
+
+const { id, title } = Astro.props
+const watchUrl = `https://www.youtube.com/watch?v=${id}`
+---
+
+<div class="mb-4">
+  <lite-youtube videoid={id} playlabel={`Play: ${title}`} title={title}>
+    <a href={watchUrl} class="lty-playbtn" title={`Play: ${title}`}>
+      <span class="visually-hidden">Play: {title}</span>
+    </a>
+  </lite-youtube>
+  <p class="small text-body-secondary mt-2 mb-0"><a href={watchUrl} target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div>
