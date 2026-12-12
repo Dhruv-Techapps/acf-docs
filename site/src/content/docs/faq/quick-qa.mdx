@@ -23,7 +23,7 @@ Desktop Chrome. It isn't available for Firefox or Safari, and phones don't run C
 
 #### Q: Why does it ask for access to all websites?
 
-So it can run your automations on whichever sites you choose. It runs steps only on pages that match one of your automations' URLs, or when you start recording yourself. Every permission is explained on [Permissions]([[docsref:/about/permissions]]).
+So it can run your automations on whichever sites you choose. It runs automatically only on pages that match one of your automations' URLs. It also runs when you start an automation or a recording yourself. Every permission is explained on [Permissions]([[docsref:/about/permissions]]).
 
 #### Q: Is my data safe? What leaves my computer?
 
@@ -361,9 +361,9 @@ Add a step with Finder: `//html` and set Init Wait (sec): `0.25`.
 
 #### Q: Can it solve CAPTCHAs, bypass protections, auto‑approve wallet transactions, or target gameplay?
 
-Mostly no. Auto Clicker isn't built to get past bot checks such as reCAPTCHA or hCaptcha, get around a site's protections, approve wallet transactions or automate games. Many sites ban these in their terms, and doing them can get your account blocked.
+No. Auto Clicker doesn't bypass anything: it won't get past bot checks such as reCAPTCHA or hCaptcha or a site's other protections, approve wallet transactions or automate games. Many sites ban these in their terms, and doing them can get your account blocked.
 
-The one exception is a simple captcha that shows text in an image: the PRO [Captcha]([[docsref:/step-value/captcha]]) value reads that text and types it in. Use it only on sites that allow automation.
+What PRO offers is image to text. The [Captcha]([[docsref:/step-value/captcha]]) value reads the text shown in an image on the page and types it into a field, the same way any image-to-text (OCR) service works.
 
 #### Q: Will it work on payment screens or security keypads?
 
