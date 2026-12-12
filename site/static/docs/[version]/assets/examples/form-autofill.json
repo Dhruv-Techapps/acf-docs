@@ -1,0 +1,59 @@
+{
+  "id": "d093b63f-eb03-4196-bfa6-3aaf6179e7d9",
+  "name": "Form autofill example",
+  "url": "https://test.getautoclicker.com/",
+  "enable": true,
+  "startType": "auto",
+  "loadType": "window",
+  "actions": [
+    {
+      "id": "24be26a3-c8e8-4725-8593-be53d864b4da",
+      "elementFinder": "//input[@placeholder=\"full name\"]",
+      "name": "Full name",
+      "value": "Jane Doe",
+      "initWait": 0.6
+    },
+    {
+      "id": "099a6e2b-519f-4373-bb62-3d2d98dc218a",
+      "elementFinder": "//input[@name=\"username\"]",
+      "name": "Username",
+      "value": "janedoe",
+      "initWait": 0.6
+    },
+    {
+      "id": "6760aad5-9f89-49db-9d4c-d3777f116d8a",
+      "elementFinder": "//input[@placeholder=\"First name\"]",
+      "name": "First name",
+      "value": "Jane",
+      "initWait": 0.6
+    },
+    {
+      "id": "5c5d7520-9421-4898-b360-bb552ae52905",
+      "elementFinder": "//input[@id=\"last-name\"]",
+      "name": "Last name",
+      "value": "Doe",
+      "initWait": 0.6
+    },
+    {
+      "id": "1496ffab-d69c-4690-a07e-3be6696fe1f6",
+      "elementFinder": "//input[@placeholder=\"email\"]",
+      "name": "Email",
+      "value": "jane.doe@example.com",
+      "initWait": 0.6
+    },
+    {
+      "id": "3ca6ab63-572a-4604-8e9a-361ebc8fd565",
+      "elementFinder": "//input[@value=\"female\"]",
+      "name": "Radio button",
+      "value": "",
+      "initWait": 0.6
+    },
+    {
+      "id": "e077da8c-223b-47f8-9354-73616b6674bd",
+      "elementFinder": "//select[@id=\"product-size\"]",
+      "name": "Dropdown",
+      "value": "38",
+      "initWait": 0.6
+    }
+  ]
+}

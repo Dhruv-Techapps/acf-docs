@@ -1,0 +1,66 @@
+---
+title: How to auto fill a form in Chrome
+description: Fill the same web form in one go in Chrome, text fields, radio buttons and dropdowns included, with steps you set once and no code.
+tags: [guide, autofill, auto fill, form, form filling, text field, radio button, dropdown, select, demo]
+toc: true
+---
+
+Typing the same names, emails and dropdown choices into a form again and again? Set the steps once and Auto Clicker AutoFill fills every field for you: text fields, radio buttons and dropdowns. It doesn't submit the form unless you add a step that does.
+
+<YouTube id="_G_xlGZItvk" title="Fill a whole form in one click in Chrome, no code" />
+
+## What you need
+
+- Auto Clicker AutoFill in desktop Chrome.
+- The form you want to fill. To follow the video, use the practice page at https://test.getautoclicker.com.
+
+## Steps
+
+1. Open the page with the form. To follow the video, open https://test.getautoclicker.com.
+
+2. Create an automation for the page: open the options page, go to [Automations]([[docsref:/automations/overview]]) and click `New`, then set its [URL]([[docsref:/automation/url]]) to the page's address.
+
+3. Add one step for each field, with the field as the [Target]([[docsref:/step/element-finder]]) and what to put in it as the [Value]([[docsref:/step-value/overview]]). These are the seven steps from the video:
+
+   <BsTable>
+
+   | **Target**                           | **Value**              | **Field**             |
+   | ------------------------------------ | ---------------------- | --------------------- |
+   | `//input[@placeholder="full name"]`  | `Jane Doe`             | Full name             |
+   | `//input[@name="username"]`          | `janedoe`              | Username              |
+   | `//input[@placeholder="First name"]` | `Jane`                 | First name            |
+   | `//input[@id="last-name"]`           | `Doe`                  | Last name             |
+   | `//input[@placeholder="email"]`      | `jane.doe@example.com` | Email                 |
+   | `//input[@value="female"]`           | leave blank            | Radio button, clicked |
+   | `//select[@id="product-size"]`       | `38`                   | Dropdown, option 38   |
+
+   </BsTable>
+
+4. Save the automation and reload the page. Every field fills in turn, and the status bar ends on Done.
+
+<ExampleAutomation file="form-autofill">It fills the seven fields on the practice page. Each step waits 0.6 seconds so you can watch it fill.</ExampleAutomation>
+
+## Use it on your own form
+
+- **Record it instead.** Open the Side Panel, select **Start Recording**, fill the form once, then select **Stop Recording**. The extension saves a step for each field you filled. See [Recording]([[docsref:/side-panel/recording]]).
+- **Find a field.** Right-click the field and choose <kbd>⊕ Configure for this Field</kbd> to fill in the Target for you, or write your own with the [Element Finder]([[docsref:/step/element-finder]]) options.
+- **Submit at the end.** Add a last step whose Target is the form's Submit button and leave its Value blank, which clicks it.
+- **Run it when you choose.** Set [Run Mode]([[docsref:/automation/settings#run-mode]]) to Manual to start it with a hotkey instead of on every page load.
+
+## FAQ
+
+### Does it submit the form?
+
+Only if you add a step that clicks the Submit button. Without one, the extension fills the fields and stops, so you can check them first.
+
+### How do I tick a radio button or a checkbox?
+
+Point the step at the radio button or checkbox and leave the Value blank. A blank value clicks the target.
+
+### How do I pick an option in a dropdown?
+
+Point the step at the dropdown and set the Value to the option's text, like `38`, or to the option's value. See [Select Option]([[docsref:/step-value/select-option]]) for other ways.
+
+### Can it fill different details each time?
+
+Yes. [Random Value]([[docsref:/step-value/random-value]]) fills made-up test data, and with the PRO plan [Google Sheets]([[docsref:/step-value/google-sheets]]) fills fields from the rows of a sheet.

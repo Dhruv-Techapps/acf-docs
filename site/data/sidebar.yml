@@ -14,6 +14,8 @@
   pages:
     - title: File Upload
       slug: file-upload
+    - title: Form Autofill
+      slug: form-autofill
 
 - title: Side Panel
   icon: record-circle
