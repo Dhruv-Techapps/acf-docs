@@ -31,7 +31,7 @@ It clicks inside web pages open in desktop Chrome. It can't click in other progr
 
 3. Leave the step's **Value** blank. A blank value clicks the target.
 
-4. Set **Repeat** to how many extra clicks you want, for example `99` for 100 clicks in all. Click the **∞** button to keep clicking until the automation stops.
+4. Set **Repeat** to how many extra clicks you want, for example `99` for 100 clicks in all. For a long run, use a large number like `1000`.
 
 5. Set **Interval** to the seconds between clicks, for example `0.5`. Click the range button to pick a random wait between two values instead.
 
@@ -72,7 +72,7 @@ As fast as the Interval you set. It takes fractions of a second, like `0.1`. Lea
 
 ### How do I stop it?
 
-Give **Repeat** a number and it stops after that many extra clicks: Repeat `99` means 100 clicks in all. With unlimited repeats it keeps clicking until the automation is stopped, for example when you close the tab.
+Give **Repeat** a number and it stops after that many extra clicks: Repeat `99` means 100 clicks in all. To stop a run early, close the tab. Reloading the page also ends the run, but an automation that starts on its own begins again, so set its Run Mode to Manual if you want it to stay stopped.
 
 ### Can it click outside Chrome, or in other apps?
 
