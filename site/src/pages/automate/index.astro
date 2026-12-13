@@ -1,0 +1,24 @@
+---
+import LandingLayout from '@layouts/LandingLayout.astro'
+import { automatePages } from '@libs/content'
+---
+
+<LandingLayout
+  title="What you can automate"
+  h1="What you can automate with Auto Clicker AutoFill"
+  lead="Click, fill and repeat on web pages in Chrome, without code. Pick the job you have in mind."
+  description="Ways to use Auto Clicker AutoFill in Chrome: auto clicking, auto filling forms, and moving over from iMacros or OP Auto Clicker."
+>
+  <ul class="list-unstyled">
+    {
+      automatePages.map((page) => (
+        <li class="mb-4">
+          <h2 class="h4 mb-1">
+            <a href={`/automate/${page.id}/`}>{page.data.h1}</a>
+          </h2>
+          <p class="mb-0">{page.data.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</LandingLayout>

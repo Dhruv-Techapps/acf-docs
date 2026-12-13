@@ -1,0 +1,97 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro'
+import { getConfig } from '@libs/config'
+import { automatePages } from '@libs/content'
+import { getVersionedDocsPath } from '@libs/path'
+
+// Layout for the marketing landing pages under /automate/. Each page answers one search, shows how to do the task
+// with the extension and links into the docs.
+interface Props {
+  description: string
+  h1: string
+  lead: string
+  // The current page's id: highlighted in the side menu and left out of the "More ways to use" links. Omit on the
+  // index page, which lists every page and so has neither.
+  slug?: string
+  tags?: string[]
+  title: string
+}
+
+const { description, h1, lead, slug, tags, title } = Astro.props
+const siblings = slug ? automatePages.filter((page) => page.id !== slug) : []
+---
+
+<BaseLayout title={title} frontmatter={{ title, description, tags }} layout="single">
+  <Fragment slot="main">
+    <header class="py-5 border-bottom">
+      <div class="container-xxl bd-gutter pt-md-1 pb-md-4">
+        <div class="col-lg-8">
+          <h1 class="bd-title mt-0">{h1}</h1>
+          <p class="bd-subtitle">{lead}</p>
+          <div class="d-flex flex-column flex-md-row gap-3 mt-4">
+            <a href={getConfig().ext.stable} class="btn btn-lg bd-btn-lg btn-bd-primary fw-semibold">Add to Chrome, free</a>
+            <a href={getVersionedDocsPath('getting-started/introduction/')} class="btn btn-lg bd-btn-lg btn-outline-secondary">Getting started</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="bd-content py-5" id="content">
+      <div class="container-xxl bd-gutter">
+        <div class="row">
+          <div class="col-lg-8">
+            <slot />
+
+            {
+              siblings.length > 0 && (
+                <section class="mt-5 pt-4 border-top">
+                  <h2>More ways to use Auto Clicker AutoFill</h2>
+                  <ul>
+                    {siblings.map((page) => (
+                      <li>
+                        <a href={`/automate/${page.id}/`}>{page.data.h1}</a>: {page.data.description}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )
+            }
+
+            <section class="mt-5 p-4 rounded-3 bg-body-tertiary">
+              <h2 class="h4">Try it on your own page</h2>
+              <p>Install the extension, then practise on the <a href={getConfig().test}>test page</a> before you use it on your own site.</p>
+              <a href={getConfig().ext.stable} class="btn btn-bd-primary fw-semibold">Add to Chrome, free</a>
+            </section>
+          </div>
+
+          {
+            slug && (
+              <div class="col-lg-3 offset-lg-1 d-none d-lg-block">
+                <div class="bd-toc text-body-secondary">
+                  <nav aria-labelledby="automate-menu">
+                    <strong class="d-block h6 mb-2 pb-2 border-bottom" id="automate-menu">
+                      What you can automate
+                    </strong>
+                    <ul>
+                      {automatePages.map((page) => (
+                        <li>
+                          <a
+                            href={`/automate/${page.id}/`}
+                            class:list={['py-1', { active: page.id === slug }]}
+                            aria-current={page.id === slug ? 'page' : undefined}
+                          >
+                            {page.data.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </main>
+  </Fragment>
+</BaseLayout>

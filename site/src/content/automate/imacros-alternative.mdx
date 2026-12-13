@@ -1,0 +1,73 @@
+---
+title: iMacros Alternative for Chrome
+h1: An iMacros alternative for Chrome
+description: Moving off iMacros? Record and replay clicks and form fills in Chrome with Auto Clicker AutoFill, free and still updated. What carries over and what doesn't.
+lead: Progress, which owns iMacros, discontinued it on November 30, 2023. If you used it to click and fill forms in the browser, Auto Clicker AutoFill does those jobs in Chrome and is still updated.
+order: 3
+tags: [imacros alternative, imacros replacement, imacros for chrome, browser macro, record and replay, macro recorder]
+---
+
+## Where iMacros stands
+
+Progress, the company that owns iMacros, gives November 30, 2023 as the date iMacros was discontinued in its [iMacros support guide](https://www.progress.com/support/imacros-reference-guide). Its [Telerik site](https://www.telerik.com/campaigns/teststudio/imacros) offers former customers help moving to another tool.
+
+Auto Clicker AutoFill can't import iMacros macros, so you record each task again. The steps below show how.
+
+## What Auto Clicker AutoFill does
+
+Auto Clicker AutoFill is a Chrome extension that records what you do on a page, clicks and form fills, and replays it. Each automation is a list of steps for one page or set of pages. A step says what to find on the page and what to do with it.
+
+- **Record and replay:** select **Start Recording** in the Side Panel, do the task once, then replay it. See [Recording]([[docsref:/side-panel/recording]]).
+- **Find things on the page:** by XPath, CSS selector, id, name or screen position. See [Element Finder]([[docsref:/step/element-finder]]).
+- **Fill and click:** type text, pick dropdown options, tick boxes, attach files with `File::` and send mouse or keyboard events. See [Step Value]([[docsref:/step-value/overview]]).
+- **Run on many pages:** match one page, part of an address or a regular expression. See [URL]([[docsref:/automation/url]]).
+- **Write your own JavaScript step** when a step type doesn't cover it. See [Userscript]([[docsref:/userscript/overview]]).
+
+## Moving a macro over
+
+1. Write down what the macro does, page by page: what it clicks, what it types, and where it waits.
+
+2. Open the first page in Chrome, open the Side Panel and select **Start Recording**. Do the task once, then select **Stop Recording**.
+
+3. Reload the page and watch the steps run. Add a **Delay** to any step whose page needs more time to load. See [Step]([[docsref:/step/overview]]).
+
+4. Replace typed values that change every run:
+   - **Made-up test data** with [Random Value]([[docsref:/step-value/random-value]]).
+   - **Values from a list** with [Google Sheets]([[docsref:/step-value/google-sheets]]) on the Pro plan, one row per run with [Loop]([[docsref:/automation/loop]]).
+
+5. Set [Run Mode]([[docsref:/automation/settings#run-mode]]) to Manual if you want to start it with a hotkey rather than on every page load.
+
+To share the automation or keep a copy, [export]([[docsref:/automations/export]]) it as a JSON file.
+
+## What's different
+
+- **Chrome only.** It runs in desktop Chrome. It isn't available for Firefox, Safari or phones.
+- **Inside the browser only.** There's no desktop app or command line, so another program can't start an automation. Use the hotkey, a page load or, on the Plus plan, a [Schedule]([[docsref:/automation/schedule]]).
+- **No macro import.** Steps are recorded or set up in the extension, and saved as JSON.
+- **Free to start.** Recording, replay and unlimited automations are on the Free plan. See [Plans and pricing]([[docsref:/about/upgrade-plan]]).
+
+## What works well, what's harder, and what not to try
+
+**Works well:** forms you fill again and again, repeated clicks, and test data on test pages.
+
+**Harder:** fields inside embedded frames (see [Step Settings]([[docsref:/step/step-settings]])), and pages whose layout changes often.
+
+**Don't try:** payment fields and security keypads, which usually block automated input, and sites whose terms ban bots or automation.
+
+## FAQ
+
+### Can I import my iMacros macros?
+
+No. Record each task again in the Side Panel, as in [Moving a macro over](#moving-a-macro-over).
+
+### Does it work in Firefox?
+
+No. It's built for desktop Chrome. Other Chromium browsers, such as Edge or Brave, may install it from the Chrome Web Store, but only Chrome is tested.
+
+### Can it fill a form from a list of data?
+
+Yes, from a Google Sheet on the Pro plan, one row per run. See [Google Sheets]([[docsref:/step-value/google-sheets]]).
+
+### Is it free?
+
+Yes. Recording, replay and unlimited automations are free. Plus adds loops, schedules and monitoring, and Pro adds Google Sheets, Discord notifications and AI steps.

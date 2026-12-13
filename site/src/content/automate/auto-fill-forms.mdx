@@ -1,0 +1,75 @@
+---
+title: Auto Fill Forms in Chrome
+h1: Auto fill forms in Chrome
+description: Fill the same web form in one go in Chrome, text fields, radio buttons, dropdowns and file uploads included. Set the steps once, no code.
+lead: Stop retyping the same names, emails and choices. Set up a form once and Auto Clicker AutoFill fills every field for you, on any site you choose.
+order: 2
+tags: [auto fill, autofill, auto fill forms, form filler, chrome form filler, form filling, fill forms automatically, file upload]
+---
+
+## What auto filling a form means here
+
+Auto Clicker AutoFill fills a web form the way you would: it types into text fields, ticks radio buttons and checkboxes, picks dropdown options and attaches files. You set it up once for a page, and it fills the form every time you open that page, or when you press a hotkey.
+
+It doesn't press Submit unless you add a step that does, so you can check the form first.
+
+## Who it's for
+
+- **Office work:** the same long form on a portal or booking site, every day or every week.
+- **Testing:** the same test data on every build of a web app.
+- **Data entry from a sheet:** one form per row of a Google Sheet, with the Pro plan.
+
+## Fill a whole form in one click
+
+<YouTube id="_G_xlGZItvk" title="Fill a whole form in one click in Chrome, no code" />
+
+1. Open the page with the form. To practise, open the [test page](https://test.getautoclicker.com/).
+
+2. Open the Side Panel and select **Start Recording**. Fill the form once, then select **Stop Recording**. The extension saves one step for each field you filled. See [Recording]([[docsref:/side-panel/recording]]).
+
+3. Reload the page. Every field fills in turn, and the status bar ends on Done.
+
+To build the steps by hand instead, right-click a field and choose <kbd>⊕ Configure for this Field</kbd>, then type what should go in it as the step's [Value]([[docsref:/step-value/overview]]). The [Form Autofill guide]([[docsref:/guides/form-autofill]]) walks through all seven fields on the test page and has the automation to download.
+
+## Attach a file to an upload field
+
+Point a step at the upload field and set its value to `File::` and a direct link to your file. The extension downloads the file and attaches it, as if you had picked it in the file dialog.
+
+<YouTube id="PwxQFFHR9bc" title="Fill a file upload field automatically in Chrome, no code" />
+
+See the [File Upload guide]([[docsref:/guides/file-upload]]) for the steps, and [File]([[docsref:/step-value/file]]) for everything `File::` can do.
+
+## Fill different details each time
+
+- **Made-up test data:** [Random Value]([[docsref:/step-value/random-value]]) fills a new value on every run, for example `<random[a-z]{6}>` for six random letters.
+- **Rows from a Google Sheet (Pro):** [Google Sheets]([[docsref:/step-value/google-sheets]]) fills fields from the cells of your sheet. Combine it with [Loop]([[docsref:/automation/loop]]) and [Repeat]([[docsref:/step-value/repeat]]) to fill one form per row.
+
+## What works well, what's harder, and what not to try
+
+**Works well:** text fields, text areas, radio buttons, checkboxes, dropdowns and file uploads.
+
+**Harder:** fields inside embedded frames (see [Step Settings]([[docsref:/step/step-settings]])), fields whose name or id changes on every visit, and pages that build the form only after you scroll or click.
+
+**Don't try:** payment fields and security keypads, which usually block automated input, and sites whose terms ban bots or automation.
+
+## FAQ
+
+### Is it free?
+
+Yes. Recording, filling and unlimited automations are on the Free plan. Plus adds loops, schedules and monitoring, and Pro adds Google Sheets, Discord notifications and AI steps. See [Plans and pricing]([[docsref:/about/upgrade-plan]]).
+
+### Does it submit the form?
+
+Only if you add a step that clicks the Submit button. Without one, it fills the fields and stops.
+
+### Where are the details I fill in kept?
+
+Your automations are saved in your browser, on your device. The details they fill go to an outside service only when you use a feature that needs it, such as cloud backup or Google Sheets. The extension also sends error reports and usage events, such as when an automation runs and its page address, so problems can be found and fixed. See the [privacy policy](/policy/).
+
+### Can it pick a file from my computer?
+
+No. Browsers don't let extensions read a file from your computer by its path. Put the file somewhere with a direct link and use that link with `File::`.
+
+### Does it work on any site?
+
+On most sites, yes. The quickest check is to record a few steps on the site, reload the page and watch them run. See [Will it work on my site?]([[docsref:/faq/quick-qa#q-will-it-work-on-my-site]]) for the usual exceptions.

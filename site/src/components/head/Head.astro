@@ -29,9 +29,13 @@ const aliasList = (Array.isArray(aliases) ? aliases : aliases ? [aliases] : []).
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
 
 const isHome = Astro.url.pathname === '/'
+// Landing pages under /automate/ aren't versioned docs, so their titles leave out the docs version.
+const isLanding = Astro.url.pathname.startsWith('/automate/')
 const pageTitle = isHome
   ? `${getConfig().title} · ${getConfig().subtitle}`
-  : `${title} · ${getConfig().title} v${getConfig().docs_version}`
+  : isLanding
+    ? `${title} · ${getConfig().title}`
+    : `${title} · ${getConfig().title} v${getConfig().docs_version}`
 
 // Dynamic imports to avoid build-time processing
 const Scss = import.meta.env.PROD ? null : await import('@components/head/Scss.astro')
