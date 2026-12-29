@@ -1,0 +1,99 @@
+---
+title: Lightning Autofill Alternative for Chrome
+h1: A Lightning Autofill alternative for Chrome
+description: Hit Lightning Autofill's 10 free runs a day? Auto Clicker AutoFill fills forms in Chrome with no daily cap on the Free plan, and can fill from a Google Sheet on Pro.
+lead: Lightning Autofill's free plan stops after 10 profile runs a day. Auto Clicker AutoFill fills forms in Chrome with no daily cap on its Free plan. Here's what works differently, and how to move a profile over.
+order: 5
+tags: [lightning autofill alternative, lightning autofill replacement, autofill extension, auto fill forms, form filler, google sheets autofill]
+---
+
+## Where Lightning Autofill stands
+
+Lightning Autofill's [Chrome Web Store listing](https://chromewebstore.google.com/detail/autofill/nlmmgnhgdeffjkdckmikfpnddkbbfkkk) describes its free plan as 10 profile executions per day, with unlimited runs on its paid Plus and Pro plans. The listing shows its Chrome version was last updated on November 13, 2025.
+
+Its [November 2025 news post](https://tohodo.github.io/autofill/news-2025) announces a new free plan with unlimited runs, where free users wait in a queue and paid users skip it. The post says the design may change, and it gives no release date.
+
+## When Lightning Autofill is the better pick
+
+If you need Firefox, use Lightning Autofill, which lists Chrome, Edge and Firefox. Auto Clicker AutoFill is built and tested for desktop Chrome.
+
+## Same name, different job
+
+Some features have the same name in both extensions but do different work.
+
+| Feature | In Lightning Autofill | In Auto Clicker AutoFill |
+| --- | --- | --- |
+| Google Sheets | Backs up and restores your rules to a sheet, on its paid plans | Reads cell values into steps, so a form fills from your sheet, one row per run (Pro) |
+| Backup | Local CSV export, or Google Sheets backup on its paid plans | [Cloud Backup]([[docsref:/settings/cloud-backup]]) to a private folder in your Google Drive, free with sign-in, plus JSON [export]([[docsref:/automations/export]]) |
+| Sharing | CSV files, or import from a URL | Publish an automation to [Explore]([[docsref:/automations/explore]]), where others search and import it, free with sign-in |
+| Repeating | Each profile run counts toward 10 a day on its free plan | No daily cap; repeat a step for free, or the whole automation with [Loop]([[docsref:/automation/loop]]) (Plus) |
+
+## What Auto Clicker AutoFill does
+
+Each automation is a list of steps for one page or set of pages. A step says what to find on the page and what to do with it, so one automation can fill a form, click through pages and react to what it finds.
+
+- **Fill a form for every row of a spreadsheet:** read cells with `GoogleSheets::Sheet1!B<loopRepeat>` and move one row per run with Loop. See [Google Sheets]([[docsref:/step-value/google-sheets]]) (Pro).
+- **Run at a set time:** open the page in a new tab at a date and time, and repeat every few minutes while Chrome is open. See [Schedule]([[docsref:/automation/schedule]]) (Plus).
+- **Act on new items as they load:** rerun steps when matching elements appear, such as an infinite-scroll list. See [Monitor]([[docsref:/automation/monitor]]) (Plus).
+- **Run a step only when a condition holds:** check text, a price, the address or the time first. See [Page Guard]([[docsref:/step/page-guard]]) (Plus).
+- **Attach files:** `File::` followed by a direct link fills an upload field. See [File upload]([[docsref:/guides/file-upload]]).
+- **Read a captcha image:** type the text in a captcha picture. It doesn't solve reCAPTCHA or hCaptcha. See [Captcha]([[docsref:/step-value/captcha]]) (Pro).
+- **Ask how to set something up:** Ask AI in the Side Panel answers with sources, free with sign-in. See [Ask AI]([[docsref:/side-panel/ask-ai]]).
+
+## Your Lightning terms in Auto Clicker AutoFill
+
+| Lightning Autofill       | Auto Clicker AutoFill                                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Profile                  | Automation                                                                                                                      |
+| Site filter              | Automation [URL]([[docsref:/automation/url]]): part of the address, a regular expression or the exact address                   |
+| Rule                     | Step                                                                                                                            |
+| Name                     | Target, set in [Element Finder]([[docsref:/step/element-finder]]): plain text, `"exact"` or `/regex/`, XPath, `#id` or `Name::` |
+| Text rule value          | Value: the text to type                                                                                                         |
+| Checkbox, radio or CLICK | Target the element and leave Value blank to click it                                                                            |
+| Select rule              | Target the dropdown, Value is the option's text or value                                                                        |
+| WAIT                     | A **Delay** on the step                                                                                                         |
+| Variables                | [Random Value]([[docsref:/step-value/random-value]]), or Google Sheets for real data                                            |
+| JavaScript rule          | [Function]([[docsref:/step-value/function]]) value, or a [Userscript]([[docsref:/userscript/overview]]) (Plus)                  |
+| Profile hotkey           | [Run Mode]([[docsref:/automation/settings#run-mode]]): Manual                                                                   |
+
+## Moving a profile over
+
+Auto Clicker AutoFill can't import Lightning profiles, so you record each form again.
+
+1. In Lightning Autofill, export your data to CSV from its Sync tab and keep it open as a reference.
+
+2. Open the form in Chrome, open the Side Panel and select **Start Recording**. Fill the form once, then select **Stop Recording**. See [Recording]([[docsref:/side-panel/recording]]).
+
+3. Open the new automation and set its [URL]([[docsref:/automation/url]]) to match the page, such as `example\.com/contact`.
+
+4. Check each step against your Lightning rules, using the table above.
+
+5. Set [Run Mode]([[docsref:/automation/settings#run-mode]]) to Manual if you want to start it with a hotkey rather than on every page load.
+
+6. Save, then reload the page, or press your hotkey if Run Mode is Manual, and watch it fill. Add a **Delay** to any step whose field loads late.
+
+7. Turn off the matching Lightning profile, so both extensions don't fill the same form.
+
+The [form autofill guide]([[docsref:/guides/form-autofill]]) goes through a full example.
+
+## FAQ
+
+### Can I import my Lightning Autofill profiles?
+
+No. Record each form again in the Side Panel, as in [Moving a profile over](#moving-a-profile-over).
+
+### Is there a daily limit on the Free plan?
+
+No. Recording, replay and unlimited automations are free, with no daily cap. See [Plans and pricing]([[docsref:/about/upgrade-plan]]).
+
+### Can it fill a form from a list of data?
+
+Yes, from a Google Sheet on the Pro plan, one row per run. See [Google Sheets]([[docsref:/step-value/google-sheets]]).
+
+### How do I back up my automations?
+
+Use [Cloud Backup]([[docsref:/settings/cloud-backup]]) to save them to your Google Drive, on demand or daily, weekly or monthly. It's free with sign-in.
+
+### Does it work in Firefox?
+
+No. It's built and tested for desktop Chrome. Other Chromium browsers, such as Edge or Brave, may work but aren't tested. It isn't available for Firefox or Safari.
