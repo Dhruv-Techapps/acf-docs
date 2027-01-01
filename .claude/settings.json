@@ -3,7 +3,7 @@
     "acf": {
       "source": {
         "source": "github",
-        "repo": "Dhruv-Techapps/acf-claude-plugin"
+        "repo": "Dhruv-Techapps/acf-ai-operations"
       }
     }
   },
